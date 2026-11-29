@@ -78,10 +78,29 @@ export default function PricingPage({ serverCountryCode }: PricingPageProps) {
 
   useEffect(() => {
     let isMounted = true;
-    getPaddleInstance()
+    let instancePromise: Promise<Paddle | undefined>;
+    try {
+      // getPaddleInstance() must never throw synchronously here: a sync
+      // throw inside an effect is caught by the ErrorBoundary and shows
+      // "Something went wrong" instead of the pricing page.
+      instancePromise = getPaddleInstance();
+    } catch (err) {
+      console.error('[PricingPage] Paddle initialization notice:', err);
+      if (isMounted) {
+        setLoadingPrices(false);
+      }
+      return;
+    }
+    instancePromise
       .then((instance) => {
         if (isMounted) {
           setPaddle(instance);
+          if (!instance) {
+            // Paddle is not configured in this build: stop the loader so
+            // the static $1.00 fallback price is shown instead of
+            // "Loading price..." forever.
+            setLoadingPrices(false);
+          }
         }
       })
       .catch((err) => {

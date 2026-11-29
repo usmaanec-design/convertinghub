@@ -4,22 +4,22 @@ export const getPaddleConfig = () => {
   const environment = import.meta.env.VITE_PADDLE_ENVIRONMENT;
   const clientToken = import.meta.env.VITE_PADDLE_CLIENT_TOKEN;
 
-  if (!environment) {
-    throw new Error(
-      '[Paddle Configuration Error] VITE_PADDLE_ENVIRONMENT is missing. You must set VITE_PADDLE_ENVIRONMENT=production (or sandbox) in your environment variables.'
+  // Never throw here: a missing Paddle config must not crash the pricing
+  // page (a sync throw inside a React effect is caught by the ErrorBoundary
+  // and shows "Something went wrong"). Return null instead so callers can
+  // fall back to the static $1.00 Pro price and a clear message.
+  if (!environment || (environment !== 'sandbox' && environment !== 'production')) {
+    console.warn(
+      '[Paddle Configuration] VITE_PADDLE_ENVIRONMENT is missing or invalid. Set VITE_PADDLE_ENVIRONMENT=production (or sandbox) to enable checkout.'
     );
-  }
-
-  if (environment !== 'sandbox' && environment !== 'production') {
-    throw new Error(
-      `[Paddle Configuration Error] Invalid VITE_PADDLE_ENVIRONMENT: "${environment}". Expected "production" or "sandbox".`
-    );
+    return null;
   }
 
   if (!clientToken) {
-    throw new Error(
-      '[Paddle Configuration Error] VITE_PADDLE_CLIENT_TOKEN is missing. You must set VITE_PADDLE_CLIENT_TOKEN (starting with "live_" for production or "test_" for sandbox) in your environment variables.'
+    console.warn(
+      '[Paddle Configuration] VITE_PADDLE_CLIENT_TOKEN is missing. Set VITE_PADDLE_CLIENT_TOKEN (starting with "live_" for production or "test_" for sandbox) to enable checkout.'
     );
+    return null;
   }
 
   return {
@@ -35,7 +35,13 @@ export const getPaddleInstance = (paddleCustomerId?: string): Promise<Paddle | u
     return paddleInstancePromise;
   }
 
-  const { environment, token } = getPaddleConfig();
+  const config = getPaddleConfig();
+  if (!config) {
+    // Paddle is not configured in this build: resolve undefined so the
+    // pricing page falls back to its static price instead of crashing.
+    return Promise.resolve(undefined);
+  }
+  const { environment, token } = config;
 
   const options: any = {
     environment,

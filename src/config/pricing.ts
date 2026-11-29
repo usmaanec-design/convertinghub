@@ -38,7 +38,7 @@ export const PRICING_TIERS: Tier[] = [
     ],
     priceId:
       import.meta.env.VITE_PADDLE_PRO_PRICE_ID ||
-      'pri_01m0cd4qfb3dbfrfh5swnqy198',
+      'pri_01m0jtv6r29t5twfz0d0g3gvxx',
     isPopular: true
   },
   {
