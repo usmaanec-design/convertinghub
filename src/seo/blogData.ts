@@ -92,6 +92,41 @@ Managing separate PDF files for reports, chapters, or receipts can be overwhelmi
 3. Arrange the documents in your desired order.
 4. Click **Merge PDFs** and download your combined document.
     `
+  },
+  {
+    slug: 'how-to-convert-jpg-to-pdf',
+    title: 'How to Convert JPG to PDF Online for Free',
+    description:
+      'Learn how to turn JPG images into a PDF document online in seconds, free, with no sign up and no watermark.',
+    date: '2026-11-29',
+    author: 'ConvertingHub Team',
+    keywords: ['jpg to pdf', 'convert image to pdf', 'jpeg to pdf online'],
+    toolLink: '/pdf/jpg-to-pdf',
+    toolName: 'JPG to PDF Converter',
+    content: `
+Turning a JPG photo or scanned image into a PDF is one of the most common file tasks. You may need it to send a scanned form, share photos as a single document, or attach an image to an application that only accepts PDF files. ConvertingHub does it free, in the browser, with no sign up and no watermark.
+
+### Why Convert JPG to PDF?
+
+A PDF keeps your image looking the same on every device, and it is much easier to share, print, or attach than a loose image file. A single PDF can also hold many images in order, so a set of scanned pages becomes one tidy document.
+
+### Step-by-Step Guide to Converting JPG to PDF
+
+1. **Open the Converter**: Go to the [JPG to PDF Converter](/pdf/jpg-to-pdf) on ConvertingHub.
+2. **Upload Your Images**: Click the upload area or drag and drop one or more JPG files. You can add several images at once.
+3. **Arrange the Order**: Drag the images into the order you want them to appear in the PDF.
+4. **Convert and Download**: Click convert, then download your PDF file.
+
+### Tips for a Good Result
+
+- Use clear, high-resolution images for sharp pages.
+- Keep the page order in mind before converting, so the PDF reads in the right sequence.
+- If you have many images, convert them in one batch instead of one by one.
+
+### Security and Privacy Guaranteed
+
+At ConvertingHub, privacy is paramount. Your files are processed using secure HTTPS encryption and are automatically removed after conversion.
+    `
   }
 ];
 
