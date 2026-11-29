@@ -14,6 +14,93 @@ import SEOHead from 'components/SEOHead';
 import { getBlogPost } from 'seo/blogData';
 import { normalizeCanonicalUrl } from 'seo/seoConfig';
 
+/**
+ * Minimal inline Markdown: **bold** and [text](url).
+ * Returns React nodes so no raw HTML is ever injected.
+ */
+function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
+  const nodes: React.ReactNode[] = [];
+  // Split on **bold** and [text](url), keeping the delimiters.
+  const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g);
+  parts.forEach((part, index) => {
+    if (!part) return;
+    const key = `${keyPrefix}-${index}`;
+    const boldMatch = /^\*\*([^*]+)\*\*$/.exec(part);
+    if (boldMatch) {
+      nodes.push(<strong key={key}>{boldMatch[1]}</strong>);
+      return;
+    }
+    const linkMatch = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+    if (linkMatch) {
+      const href = linkMatch[2];
+      const isInternal = href.startsWith('/');
+      nodes.push(
+        isInternal ? (
+          <MuiLink key={key} component={RouterLink} to={href}>
+            {linkMatch[1]}
+          </MuiLink>
+        ) : (
+          <MuiLink key={key} href={href}>
+            {linkMatch[1]}
+          </MuiLink>
+        )
+      );
+      return;
+    }
+    nodes.push(part);
+  });
+  return nodes;
+}
+
+/**
+ * Minimal block Markdown for blog posts: ### headings, numbered lists,
+ * bullet lists and paragraphs. The previous implementation replaced
+ * blank lines with <br/> first, which broke heading matching and left
+ * raw "###" and "**" markers visible in the rendered page.
+ */
+function renderContent(content: string): React.ReactNode[] {
+  const blocks = content.trim().split(/\n\s*\n/);
+  return blocks.map((block, blockIndex) => {
+    const key = `block-${blockIndex}`;
+    const trimmed = block.trim();
+    if (trimmed.startsWith('### ')) {
+      return (
+        <Typography key={key} variant="h3" component="h3" sx={{ mt: 4, mb: 2, fontWeight: 'bold', fontSize: '1.5rem' }}>
+          {renderInline(trimmed.slice(4).trim(), key)}
+        </Typography>
+      );
+    }
+    const lines = trimmed.split('\n').map((line) => line.trim());
+    if (lines.every((line) => /^\d+\.\s+/.test(line))) {
+      return (
+        <Box key={key} component="ol" sx={{ pl: 3, mb: 2.5 }}>
+          {lines.map((line, lineIndex) => (
+            <li key={`${key}-${lineIndex}`}>
+              {renderInline(line.replace(/^\d+\.\s+/, ''), `${key}-${lineIndex}`)}
+            </li>
+          ))}
+        </Box>
+      );
+    }
+    if (lines.every((line) => line.startsWith('- '))) {
+      return (
+        <Box key={key} component="ul" sx={{ pl: 3, mb: 2.5 }}>
+          {lines.map((line, lineIndex) => (
+            <li key={`${key}-${lineIndex}`}>
+              {renderInline(line.slice(2), `${key}-${lineIndex}`)}
+            </li>
+          ))}
+        </Box>
+      );
+    }
+    return (
+      <Typography key={key} sx={{ mb: 2.5 }}>
+        {renderInline(trimmed.replace(/\n/g, ' '), key)}
+      </Typography>
+    );
+  });
+}
+
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
   const post = slug ? getBlogPost(slug) : undefined;
@@ -81,12 +168,9 @@ export default function BlogPost() {
           '& p': { mb: 2.5 },
           '& ul, & ol': { pl: 3, mb: 2.5 }
         }}
-        dangerouslySetInnerHTML={{
-          __html: post.content
-            .replace(/\n\n/g, '<br/><br/>')
-            .replace(/### (.*)/g, '<h3>$1</h3>')
-        }}
-      />
+      >
+        {renderContent(post.content)}
+      </Box>
 
       {post.toolLink && (
         <Paper
