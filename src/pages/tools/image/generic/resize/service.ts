@@ -2,6 +2,7 @@ import { InitialValuesType } from './types';
 import { runFFmpegTask } from 'lib/ffmpeg';
 import { fetchFile } from '@ffmpeg/util';
 import JSZip from 'jszip';
+import { addFilesToZip } from '../../../../../utils/zipUtils';
 
 const processImage = async (
   file: File,
@@ -242,9 +243,7 @@ export const resizeImages = async (
 
     const zip = new JSZip();
 
-    results.forEach((file) => {
-      zip.file(file.name, file);
-    });
+    addFilesToZip(zip, results);
 
     const zipBlob = await zip.generateAsync({
       type: 'blob'

@@ -2,6 +2,7 @@ import Color from 'color';
 import InitialValuesType from './types';
 import { heicTo, isHeic } from 'heic-to';
 import JSZip from 'jszip';
+import { addFilesToZip } from '../../../../utils/zipUtils';
 
 const processImage = async (
   file: File,
@@ -93,7 +94,7 @@ export const convertToJPG = async (
     if (results.length === 1) return { results, zipFile: null };
 
     const zip = new JSZip();
-    results.forEach((file) => zip.file(file.name, file));
+    addFilesToZip(zip, results);
     const zipBlob = await zip.generateAsync({ type: 'blob' });
     const zipFile = new File([zipBlob], 'converted-images.zip', {
       type: 'application/zip'

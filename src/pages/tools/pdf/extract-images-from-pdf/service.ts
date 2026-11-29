@@ -1,6 +1,7 @@
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfWorker from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
 import JSZip from 'jszip';
+import { addFilesToZip } from '../../../../utils/zipUtils';
 import { PreProcessImageObject, PdfImageObject } from './types';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
@@ -82,7 +83,7 @@ async function bundleResult(
   if (extractedImages.length === 1) return { extractedImages, zipFile: null };
 
   const zip = new JSZip();
-  extractedImages.forEach((file) => zip.file(file.name, file));
+  addFilesToZip(zip, extractedImages);
   const zipBlob = await zip.generateAsync({ type: 'blob' });
   const zipFile = new File([zipBlob], 'images.zip', {
     type: 'application/zip'

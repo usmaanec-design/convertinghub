@@ -1,6 +1,7 @@
 import { InitialValuesType } from './types';
 import imageCompression from 'browser-image-compression';
 import JSZip from 'jszip';
+import { addFilesToZip } from '../../../../../utils/zipUtils';
 
 export const compressImages = async (
   files: File[],
@@ -42,7 +43,7 @@ export const compressImages = async (
     if (results.length === 1) return { results, zipFile: null };
 
     const zip = new JSZip();
-    results.forEach((file) => zip.file(file.name, file));
+    addFilesToZip(zip, results);
     const zipBlob = await zip.generateAsync({ type: 'blob' });
     const zipFile = new File([zipBlob], 'compressed-images.zip', {
       type: 'application/zip'

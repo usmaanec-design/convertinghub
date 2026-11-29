@@ -1,4 +1,5 @@
 import JSZip from 'jszip';
+import { addFilesToZip } from '../../../../utils/zipUtils';
 
 export const convertToWebp = async (
   files: File[],
@@ -35,7 +36,7 @@ export const convertToWebp = async (
 
     // Converting Into Zip File
     const zip = new JSZip();
-    convertedFiles.forEach((file) => zip.file(file.name, file));
+    addFilesToZip(zip, convertedFiles);
     const zipBlob = await zip.generateAsync({ type: 'blob' });
     const zipFile = new File([zipBlob], 'compressed-images.zip', {
       type: 'application/zip'
