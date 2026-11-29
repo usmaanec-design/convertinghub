@@ -14,6 +14,7 @@ import { pdfTools } from '../pages/tools/pdf';
 import { xmlTools } from '../pages/tools/xml';
 import { convertersTools } from '../pages/tools/converters';
 import { arcMapsTools } from '../pages/tools/arc-maps';
+import { videoTools } from '../pages/tools/video';
 import { TFunction } from 'i18next';
 import { FullI18nKey, I18nNamespaces } from '../i18n';
 
@@ -23,6 +24,7 @@ const toolCategoriesOrder: ToolCategory[] = [
   'image-generic',
   'string',
   'audio',
+  'video',
   'json',
   'list',
   'csv',
@@ -41,7 +43,8 @@ export const tools: DefinedTool[] = [
   ...listTools,
   ...csvTools,
   ...numberTools,
-  ...audioTools
+  ...audioTools,
+  ...videoTools
 ];
 const categoriesConfig: {
   type: ToolCategory;
@@ -72,6 +75,12 @@ const categoriesConfig: {
     icon: 'material-symbols-light:gif-rounded',
     value: 'translation:categories.gif.description',
     title: 'translation:categories.gif.title'
+  },
+  {
+    type: 'video',
+    icon: 'material-symbols:movie-outline',
+    value: 'translation:categories.video.description',
+    title: 'translation:categories.video.title'
   },
   {
     type: 'list',
@@ -122,7 +131,7 @@ const CATEGORIES_USER_TYPES_MAPPINGS: Record<ToolCategory, UserType[]> = {
   gif: ['generalUsers', 'developers'],
   png: [],
   'image-generic': ['generalUsers', 'developers'],
-  video: [],
+  video: ['generalUsers', 'developers'],
   audio: ['generalUsers', 'developers'],
   converters: [],
   'arc-maps': ['generalUsers', 'developers']
