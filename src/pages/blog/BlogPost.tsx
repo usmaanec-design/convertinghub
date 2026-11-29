@@ -73,7 +73,11 @@ function renderContent(content: string): React.ReactNode[] {
     const lines = trimmed.split('\n').map((line) => line.trim());
     if (lines.every((line) => /^\d+\.\s+/.test(line))) {
       return (
-        <Box key={key} component="ol" sx={{ pl: 3, mb: 2.5 }}>
+        <Box
+          key={key}
+          component="ol"
+          sx={{ pl: 4, mb: 2.5, listStyleType: 'decimal' }}
+        >
           {lines.map((line, lineIndex) => (
             <li key={`${key}-${lineIndex}`}>
               {renderInline(line.replace(/^\d+\.\s+/, ''), `${key}-${lineIndex}`)}
@@ -84,7 +88,11 @@ function renderContent(content: string): React.ReactNode[] {
     }
     if (lines.every((line) => line.startsWith('- '))) {
       return (
-        <Box key={key} component="ul" sx={{ pl: 3, mb: 2.5 }}>
+        <Box
+          key={key}
+          component="ul"
+          sx={{ pl: 4, mb: 2.5, listStyleType: 'disc' }}
+        >
           {lines.map((line, lineIndex) => (
             <li key={`${key}-${lineIndex}`}>
               {renderInline(line.slice(2), `${key}-${lineIndex}`)}
