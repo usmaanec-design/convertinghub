@@ -40,7 +40,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     }
   }, [finalCanonicalUrl]);
 
-  const defaultImage = `${siteUrl}/Logos/logo-og.png`;
+  const defaultImage = `${siteUrl}/Logos/logo-1024x1024.png`;
   const imageToUse = ogImage || defaultImage;
 
   // WebSite schema
