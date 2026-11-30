@@ -63,8 +63,10 @@ export const Footer: React.FC = () => {
               sx={{ mb: 1.5 }}
             >
               <img
-                src="/Logos/OmniTools-Logo-High-Resolution.png"
+                src="/Logos/convertinghub-logo-240.webp"
                 alt="ConvertingHub"
+                width={36}
+                height={36}
                 style={{ height: '36px', width: 'auto', objectFit: 'contain' }}
               />
               <Typography

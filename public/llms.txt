@@ -1,0 +1,49 @@
+# ConvertingHub
+
+> Free online file converter — 40+ tools for PDF, images, video, audio, JSON, CSV and more. No sign up, no ads. Files are processed in your browser where possible.
+
+- Site: https://convertinghub-official.web.app/
+- Sitemap: https://convertinghub-official.web.app/sitemap.xml
+- Blog: https://convertinghub-official.web.app/blog
+
+## Tool categories
+
+- PDF Tools: https://convertinghub-official.web.app/categories/pdf
+- Image Tools: https://convertinghub-official.web.app/categories/image-generic
+- Video Tools: https://convertinghub-official.web.app/categories/video
+- Audio Tools: https://convertinghub-official.web.app/categories/audio
+- Converters: https://convertinghub-official.web.app/categories/converters
+- JSON Tools: https://convertinghub-official.web.app/categories/json
+- CSV Tools: https://convertinghub-official.web.app/categories/csv
+- Text Tools: https://convertinghub-official.web.app/categories/string
+- List Tools: https://convertinghub-official.web.app/categories/list
+- Number Tools: https://convertinghub-official.web.app/categories/number
+- ArcGIS / Maps Tools: https://convertinghub-official.web.app/categories/arc-maps
+
+## Most used tools
+
+- PDF to Word: https://convertinghub-official.web.app/pdf/pdf-to-word — Convert a PDF file to an editable Word document.
+- PDF to Excel: https://convertinghub-official.web.app/pdf/pdf-to-excel — Convert PDF tables to an Excel spreadsheet.
+- Merge PDF: https://convertinghub-official.web.app/pdf/merge-pdf — Combine multiple PDF files into one.
+- Compress PDF: https://convertinghub-official.web.app/pdf/compress-pdf — Reduce PDF file size without losing quality.
+- Split PDF: https://convertinghub-official.web.app/pdf/split-pdf — Split a PDF into separate pages or ranges.
+- JPG to PDF: https://convertinghub-official.web.app/pdf/jpg-to-pdf — Convert JPG images to a PDF file.
+- Word to PDF: https://convertinghub-official.web.app/pdf/word-to-pdf — Convert a Word document to PDF.
+- PDF to PNG: https://convertinghub-official.web.app/pdf/pdf-to-png — Convert PDF pages to PNG images.
+- Edit PDF: https://convertinghub-official.web.app/pdf/editor — Edit PDF text and pages in the browser.
+- Compress Images: https://convertinghub-official.web.app/image-generic/compress — Compress JPG and PNG images to a smaller size.
+- Resize Image: https://convertinghub-official.web.app/image-generic/resize — Resize images to exact dimensions.
+- Remove Image Background: https://convertinghub-official.web.app/image-generic/remove-background — Remove the background from an image.
+- Convert to WebP: https://convertinghub-official.web.app/converters/convert-to-webp — Convert images to the WebP format.
+- Convert to JPG: https://convertinghub-official.web.app/converters/convert-to-jpg — Convert images to JPG.
+- Trim Video: https://convertinghub-official.web.app/video/trim — Cut a video to a shorter clip.
+- Compress Video: https://convertinghub-official.web.app/video/compress — Reduce video file size.
+- Trim Audio: https://convertinghub-official.web.app/audio/trim — Cut an audio file to a shorter clip.
+- Audio Converter: https://convertinghub-official.web.app/audio/audio-converter — Convert audio between MP3, WAV and other formats.
+- Validate JSON: https://convertinghub-official.web.app/json/validateJson — Check whether JSON is valid and find errors.
+- Prettify JSON: https://convertinghub-official.web.app/json/prettify — Format JSON with readable indentation.
+
+## Notes
+
+- All tools are free to use; an optional Pro plan ($1/month) adds extra features.
+- Contact: https://convertinghub-official.web.app/ — see the Contact page in the site footer.

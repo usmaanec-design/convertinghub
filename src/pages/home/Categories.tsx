@@ -67,6 +67,8 @@ const SingleCategory = function ({
                 <Box
                   sx={{
                     p: 1.5,
+                    width: 76,
+                    height: 76,
                     borderRadius: 3.5,
                     bgcolor: 'action.hover',
                     display: 'flex',
@@ -101,6 +103,7 @@ const SingleCategory = function ({
               <Typography
                 sx={{
                   mt: 2,
+                  minHeight: '77px',
                   fontSize: 16,
                   lineHeight: 1.6,
                   color: 'text.secondary',

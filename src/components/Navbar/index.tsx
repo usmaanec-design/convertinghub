@@ -316,8 +316,10 @@ export default function Navbar({
               }}
             >
               <img
-                src="/Logos/OmniTools-Logo-High-Resolution.png"
+                src="/Logos/convertinghub-logo-240.webp"
                 alt="ConvertingHub"
+                width={44}
+                height={44}
                 style={{
                   height: '44px',
                   width: 'auto',
