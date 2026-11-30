@@ -31,8 +31,7 @@ import SEOHead from 'components/SEOHead';
 import { normalizeCanonicalUrl } from 'seo/seoConfig';
 import { useAuth } from 'contexts/AuthContext';
 import { deleteUser } from 'firebase/auth';
-import { doc, deleteDoc } from 'firebase/firestore';
-import { db } from 'config/firebase';
+import { loadFirestore } from 'config/firebase';
 import { AuthModal } from '../../components/auth/AuthModal';
 
 export default function DeleteAccount() {
@@ -61,6 +60,7 @@ export default function DeleteAccount() {
     try {
       // 1. Delete user profile document from Cloud Firestore (`users/{uid}`)
       try {
+        const { db, doc, deleteDoc } = await loadFirestore();
         const userRef = doc(db, 'users', user.uid);
         await deleteDoc(userRef);
       } catch (fsErr) {

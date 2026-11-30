@@ -7,7 +7,7 @@ import {
 import routesConfig from '../config/routesConfig';
 import Navbar from './Navbar';
 import { TabBar } from './TabBar';
-import { Suspense, useState, useEffect } from 'react';
+import { lazy, Suspense, useState, useEffect } from 'react';
 import Loading from './Loading';
 import ErrorBoundary from './ErrorBoundary';
 import { Box, CssBaseline, Theme, ThemeProvider } from '@mui/material';
@@ -31,7 +31,9 @@ import { DownloadAuthModal } from './DownloadAuthModal';
 
 import Footer from './Footer';
 
-import MobileLayout from './mobile/MobileLayout';
+// Mobile shell (and its heavy libs: pdfjs, pdf-lib, jspdf) loads only on
+// mobile devices — lazy so desktop visitors never download it.
+const MobileLayout = lazy(() => import('./mobile/MobileLayout'));
 import useIsMobile from '../hooks/useIsMobile';
 
 export type Mode = 'dark' | 'light' | 'system';
@@ -115,14 +117,19 @@ function App() {
                     >
                       <TabProvider>
                         {isMobile ? (
-                          <MobileLayout mode={mode} onChangeMode={handleToggleMode}>
+                        <Suspense fallback={<Loading />}>
+                          <MobileLayout
+                            mode={mode}
+                            onChangeMode={handleToggleMode}
+                          >
                             <Suspense fallback={<Loading />}>
                               <ErrorBoundary>
                                 <AppRoutes />
                               </ErrorBoundary>
                             </Suspense>
                           </MobileLayout>
-                        ) : (
+                        </Suspense>
+                      ) : (
                           <Box
                             sx={{
                               display: 'flex',

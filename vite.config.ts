@@ -15,22 +15,26 @@ try {
 }
 
 // https://vitejs.dev/config https://vitest.dev/config
-export default defineConfig({
-  server: {
-    headers: {
-      'Cross-Origin-Opener-Policy': 'same-origin-allow-popups'
-    },
-    proxy: {
-      '/api/libreoffice': {
-        target: 'http://127.0.0.1:3001',
-        changeOrigin: true,
-        secure: false
-      }
-    }
-  },
-  plugins: [
-    react(),
-    tsconfigPaths(),
+// Async config so the ESM-only rollup-plugin-visualizer can be
+// dynamic-imported (static import fails: vite.config.ts is bundled as CJS).
+export default defineConfig(async () => {
+  const plugins: any[] = [react(), tsconfigPaths()];
+
+  // Bundle analysis only: run with ANALYZE=1. Disabled by default so
+  // production builds stay clean.
+  if (process.env.ANALYZE) {
+    const { visualizer } = await import('rollup-plugin-visualizer');
+    plugins.push(
+      visualizer({
+        template: 'raw-data',
+        filename: '/tmp/bundle-stats.json',
+        gzipSize: true,
+        brotliSize: true
+      })
+    );
+  }
+
+  plugins.push(
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
@@ -67,27 +71,43 @@ export default defineConfig({
         ]
       }
     })
-  ],
-  define: {
-    'process.env': {},
-    __APP_VERSION__: JSON.stringify(packageJson.version),
-    __COMMIT_HASH__: JSON.stringify(commitHash)
-  },
-  esbuild: {
-    drop: ['console', 'debugger']
-  },
-  build: {
-    sourcemap: false,
-    minify: 'esbuild'
-  },
-  optimizeDeps: {
-    exclude: ['@ffmpeg/ffmpeg', '@ffmpeg/util']
-  },
-  test: {
-    globals: true,
-    environment: 'happy-dom',
-    setupFiles: '.vitest/setup',
-    include: ['**/*.test.{ts,tsx}']
-  },
-  worker: { format: 'es' }
+  );
+
+  return {
+    server: {
+      headers: {
+        'Cross-Origin-Opener-Policy': 'same-origin-allow-popups'
+      },
+      proxy: {
+        '/api/libreoffice': {
+          target: 'http://127.0.0.1:3001',
+          changeOrigin: true,
+          secure: false
+        }
+      }
+    },
+    plugins,
+    define: {
+      'process.env': {},
+      __APP_VERSION__: JSON.stringify(packageJson.version),
+      __COMMIT_HASH__: JSON.stringify(commitHash)
+    },
+    esbuild: {
+      drop: ['console', 'debugger']
+    },
+    build: {
+      sourcemap: false,
+      minify: 'esbuild'
+    },
+    optimizeDeps: {
+      exclude: ['@ffmpeg/ffmpeg', '@ffmpeg/util']
+    },
+    test: {
+      globals: true,
+      environment: 'happy-dom',
+      setupFiles: '.vitest/setup',
+      include: ['**/*.test.{ts,tsx}']
+    },
+    worker: { format: 'es' }
+  };
 });

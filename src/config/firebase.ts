@@ -5,7 +5,7 @@ import {
   setPersistence,
   browserLocalPersistence
 } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
+import type { Firestore } from 'firebase/firestore';
 
 const firebaseConfig = {
   apiKey:
@@ -34,6 +34,21 @@ setPersistence(auth, browserLocalPersistence).catch((err) => {
   console.warn('[ConvertingHub Auth] Persistence setup notice:', err);
 });
 
-export const db = getFirestore(app);
+// Firestore is loaded lazily (see loadFirestore) so its large client never
+// enters the initial bundle. Only signed-in users ever need it.
+let dbPromise: Promise<Firestore> | null = null;
+export const getDb = (): Promise<Firestore> => {
+  if (!dbPromise) {
+    dbPromise = import('firebase/firestore').then((m) => m.getFirestore(app));
+  }
+  return dbPromise;
+};
+
+/** Load Firestore on demand (signed-in flows only) + a db instance. */
+export const loadFirestore = async () => {
+  const [fs, db] = await Promise.all([import('firebase/firestore'), getDb()]);
+  return { db, ...fs };
+};
+
 export const googleProvider = new GoogleAuthProvider();
 // Avoid forcing select_account on every click so login is fluent and instant

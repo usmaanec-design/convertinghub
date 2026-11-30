@@ -141,6 +141,7 @@
     "monaco-editor": "^0.53.0",
     "postcss": "^8.4.38",
     "prettier": "3.1.1",
+    "rollup-plugin-visualizer": "^7.3.0",
     "start-server-and-test": "^2.0.4",
     "tailwindcss": "^3.4.3",
     "typescript": "^5.4.5",

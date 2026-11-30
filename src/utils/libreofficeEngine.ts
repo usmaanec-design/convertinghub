@@ -1,12 +1,11 @@
-import * as XLSX from 'xlsx';
-import { Document, Paragraph, TextRun, Packer, ImageRun } from 'docx';
-import pptxgen from 'pptxgenjs';
-import * as pdfjsLib from 'pdfjs-dist';
-import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min?url';
 import { dispatchConversionSuccess } from './conversionTracker';
 import { getClientTrialId } from './entitlementManager';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
+// NOTE: Heavy document libraries (xlsx, docx, pptxgenjs, pdfjs-dist) are
+// loaded lazily inside the client-fallback methods below via dynamic
+// import(), so they never enter the initial bundle. The backend path
+// (getStatus/testEngine/convertDocument via fetch) needs none of them.
+import type { Paragraph as DocxParagraph } from 'docx';
 
 export interface LibreOfficeStatus {
   installed: boolean;
@@ -482,12 +481,29 @@ export class LibreOfficeEngine {
   }
 
   /**
+   * Lazily load pdfjs-dist (only used by the client-side fallback
+   * extractors below) and point it at its worker exactly once.
+   */
+  private async loadPdfJs() {
+    const pdfjsLib = await import('pdfjs-dist');
+    if (!pdfjsLib.GlobalWorkerOptions.workerSrc) {
+      const pdfjsWorker = (
+        await import('pdfjs-dist/build/pdf.worker.min?url')
+      ).default;
+      pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
+    }
+    return pdfjsLib;
+  }
+
+  /**
    * PDF Presentation Extraction Engine (PPTX) using pptxgenjs
    */
   private async extractPdfToPptx(pdfArrayBuffer: ArrayBuffer): Promise<Blob> {
+    const pdfjsLib = await this.loadPdfJs();
+    const PptxGenJS = (await import('pptxgenjs')).default;
     const pdfDoc = await pdfjsLib.getDocument({ data: pdfArrayBuffer }).promise;
     const numPages = pdfDoc.numPages;
-    const pres = new pptxgen();
+    const pres = new PptxGenJS();
 
     for (let pageNum = 1; pageNum <= numPages; pageNum++) {
       const page = await pdfDoc.getPage(pageNum);
@@ -570,6 +586,8 @@ export class LibreOfficeEngine {
     pdfArrayBuffer: ArrayBuffer,
     sheetMode: 'single' | 'multiple'
   ): Promise<Blob> {
+    const pdfjsLib = await this.loadPdfJs();
+    const XLSX = await import('xlsx');
     const pdfDoc = await pdfjsLib.getDocument({ data: pdfArrayBuffer }).promise;
     const numPages = pdfDoc.numPages;
     const wb = XLSX.utils.book_new();
@@ -656,9 +674,12 @@ export class LibreOfficeEngine {
    * PDF Document Extraction Engine (DOCX) using docx.js
    */
   private async extractPdfToDocx(pdfArrayBuffer: ArrayBuffer): Promise<Blob> {
+    const pdfjsLib = await this.loadPdfJs();
+    const { Document, Paragraph, TextRun, Packer, ImageRun } =
+      await import('docx');
     const pdfDoc = await pdfjsLib.getDocument({ data: pdfArrayBuffer }).promise;
     const numPages = pdfDoc.numPages;
-    const paragraphs: Paragraph[] = [];
+    const paragraphs: DocxParagraph[] = [];
 
     for (let pageNum = 1; pageNum <= numPages; pageNum++) {
       const page = await pdfDoc.getPage(pageNum);

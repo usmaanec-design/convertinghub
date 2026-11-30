@@ -10,8 +10,7 @@ import {
   PhoneAuthProvider,
   linkWithCredential
 } from 'firebase/auth';
-import { doc, setDoc, onSnapshot, serverTimestamp } from 'firebase/firestore';
-import { auth, googleProvider, db } from '../config/firebase';
+import { auth, googleProvider, loadFirestore } from '../config/firebase';
 import { getRatingState, getDownloadState } from '../utils/conversionTracker';
 import { getBackendUrl } from '../utils/backendConfig';
 
@@ -232,6 +231,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
           const ratingState = getRatingState();
           const downloadState = getDownloadState();
 
+          const { db, doc, setDoc, serverTimestamp } = await loadFirestore();
           const userRef = doc(db, 'users', currentUser.uid);
           await setDoc(
             userRef,
@@ -272,28 +272,37 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       return;
     }
 
-    const userRef = doc(db, 'users', user.uid);
-    const unsubscribeSnapshot = onSnapshot(
-      userRef,
-      (docSnap) => {
-        if (docSnap.exists()) {
-          const data = docSnap.data();
-          const isPro = data.plan === 'pro' || data.subscription?.status === 'active';
-          setIsProUser(isPro);
-          localStorage.setItem('convertinghub_is_pro_user', isPro ? 'true' : 'false');
-          if (isPro) {
-            refreshTokens();
-          } else {
-            setTokenWallet(null);
+    let cancelled = false;
+    let unsubscribeSnapshot: (() => void) | undefined;
+    (async () => {
+      const { db, doc, onSnapshot } = await loadFirestore();
+      if (cancelled) return;
+      const userRef = doc(db, 'users', user.uid);
+      unsubscribeSnapshot = onSnapshot(
+        userRef,
+        (docSnap) => {
+          if (docSnap.exists()) {
+            const data = docSnap.data();
+            const isPro = data.plan === 'pro' || data.subscription?.status === 'active';
+            setIsProUser(isPro);
+            localStorage.setItem('convertinghub_is_pro_user', isPro ? 'true' : 'false');
+            if (isPro) {
+              refreshTokens();
+            } else {
+              setTokenWallet(null);
+            }
           }
+        },
+        (err) => {
+          console.warn('[ConvertingHub Auth] User document snapshot listener notice:', err);
         }
-      },
-      (err) => {
-        console.warn('[ConvertingHub Auth] User document snapshot listener notice:', err);
-      }
-    );
+      );
+    })();
 
-    return () => unsubscribeSnapshot();
+    return () => {
+      cancelled = true;
+      unsubscribeSnapshot?.();
+    };
   }, [user]);
 
   const setProStatus = async (isPro: boolean) => {
@@ -311,6 +320,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 
     if (user) {
       try {
+        const { db, doc, setDoc } = await loadFirestore();
         const userRef = doc(db, 'users', user.uid);
         await setDoc(userRef, { plan: isPro ? 'pro' : 'free' }, { merge: true });
       } catch (e) {}

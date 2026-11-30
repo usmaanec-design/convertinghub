@@ -1,7 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useAuth } from './AuthContext';
-import { doc, setDoc, getDoc } from 'firebase/firestore';
-import { db } from '../config/firebase';
+import { loadFirestore } from '../config/firebase';
 
 interface PreferencesContextType {
   favoriteTools: string[];
@@ -39,6 +38,7 @@ export const PreferencesProvider: React.FC<{ children: React.ReactNode }> = ({ c
     if (!user) return;
     const fetchUserPreferences = async () => {
       try {
+        const { db, doc, getDoc } = await loadFirestore();
         const prefRef = doc(db, 'users', user.uid);
         const docSnap = await getDoc(prefRef);
         if (docSnap.exists() && docSnap.data().preferences?.favoriteTools) {
@@ -62,6 +62,7 @@ export const PreferencesProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
     if (user) {
       try {
+        const { db, doc, setDoc } = await loadFirestore();
         const userRef = doc(db, 'users', user.uid);
         await setDoc(
           userRef,
