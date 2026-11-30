@@ -6,12 +6,13 @@ import { Icon } from '@iconify/react';
 import { useTabs } from '../../contexts/TabContext';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { validNamespaces } from '../../i18n';
 
 export const TabBar: React.FC = () => {
   const { tabs, activeTabId, activateTab, closeTab } = useTabs();
   const theme = useTheme();
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t } = useTranslation(validNamespaces);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll active tab into view
@@ -146,7 +147,7 @@ export const TabBar: React.FC = () => {
                     e.stopPropagation();
                     closeTab(tab.id);
                   }}
-                  aria-label={`Close ${tab.title} tab`}
+                  aria-label={`Close ${t(tab.title, tab.title)} tab`}
                   sx={{
                     p: 0.25,
                     ml: 0.5,
