@@ -55,7 +55,9 @@ const categories = [
 const blogSlugs = [
   'how-to-convert-pdf-to-word',
   'how-to-compress-pdf-files',
-  'how-to-merge-multiple-pdf-files'
+  'how-to-merge-multiple-pdf-files',
+  'how-to-convert-jpg-to-pdf',
+  'how-to-convert-pdf-to-excel'
 ];
 
 function getFileMtime(relativeFilePath, fallbackDate) {
