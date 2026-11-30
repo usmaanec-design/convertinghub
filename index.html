@@ -8,9 +8,12 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/Logos/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="ConvertingHub" />
   <link href="/assets/fonts/quicksand/quick-sand.css" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/quicksand/Quicksand-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Arabic/Urdu webfonts (Cairo, Noto Sans Arabic, Noto Nastaliq Urdu) are NOT needed for the English first paint: load them without blocking render; they swap in when ready (display=swap). -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#2563eb" />
   <meta name="description" content="Convert PDF to Word, merge PDF, compress PDF, images, videos and more — 40+ free online file tools, no sign up, no ads." />
