@@ -27,6 +27,7 @@ const toolCategoriesOrder: ToolCategory[] = [
   'video',
   'converters',
   'json',
+  'xml',
   'list',
   'csv',
   'number',
@@ -102,6 +103,12 @@ const categoriesConfig: {
     title: 'translation:categories.json.title'
   },
   {
+    type: 'xml',
+    icon: 'material-symbols:code',
+    value: 'translation:categories.xml.description',
+    title: 'translation:categories.xml.title'
+  },
+  {
     type: 'csv',
     icon: 'material-symbols-light:csv-outline',
     value: 'translation:categories.csv.description',
@@ -127,7 +134,7 @@ const categoriesConfig: {
   }
 ];
 const CATEGORIES_USER_TYPES_MAPPINGS: Record<ToolCategory, UserType[]> = {
-  xml: [],
+  xml: ['generalUsers', 'developers'],
   csv: ['developers', 'generalUsers'],
   json: ['developers', 'generalUsers'],
   list: ['developers', 'generalUsers'],
