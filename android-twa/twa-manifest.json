@@ -1,6 +1,6 @@
 {
   "packageId": "app.web.convertinghub.official",
-  "host": "convertinghub-official.web.app",
+  "host": "convertinghub.com",
   "name": "ConvertingHub",
   "launcherName": "ConvertingHub",
   "display": "standalone",
@@ -13,17 +13,17 @@
   "backgroundColor": "#111827",
   "enableNotifications": false,
   "startUrl": "/",
-  "iconUrl": "https://convertinghub-official.web.app/icons/icon-512.png",
-  "maskableIconUrl": "https://convertinghub-official.web.app/icons/icon-512-maskable.png",
+  "iconUrl": "https://convertinghub.com/icons/icon-512.png",
+  "maskableIconUrl": "https://convertinghub.com/icons/icon-512-maskable.png",
   "signingKey": {
     "path": "./keystore/convertinghub-release.keystore",
     "alias": "convertinghub"
   },
-  "appVersionName": "1.0.1",
-  "appVersionCode": 2,
+  "appVersionName": "1.0.2",
+  "appVersionCode": 3,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
-  "webManifestUrl": "https://convertinghub-official.web.app/manifest.json",
+  "webManifestUrl": "https://convertinghub.com/manifest.json",
   "fallbackType": "customtabs",
   "features": {},
   "alphaDependencies": {
@@ -36,9 +36,9 @@
   "orientation": "any",
   "fingerprints": [],
   "additionalTrustedOrigins": [
-    "https://convertinghub-official.firebaseapp.com"
+    "https://convertinghub-official.web.app"
   ],
   "retainedBundles": [],
   "displayOverride": [],
-  "appVersion": "1.0.1"
+  "appVersion": "1.0.2"
 }
